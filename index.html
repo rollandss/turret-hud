@@ -386,7 +386,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
 
 let drag=false,lx=0,ly=0;
 function slew(dx,dy){const s=fov()/W;S.az=((S.az-dx*s)%360+360)%360;S.el=Math.max(S.elMin,Math.min(S.elMax,S.el+dy*s));}
-wrap.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;wrap.setPointerCapture(e.pointerId);});
+wrap.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.sen'))return;drag=true;lx=e.clientX;ly=e.clientY;wrap.setPointerCapture(e.pointerId);});
 wrap.addEventListener('pointermove',e=>{if(!drag)return;slew(e.clientX-lx,e.clientY-ly);lx=e.clientX;ly=e.clientY;});
 wrap.addEventListener('pointerup',()=>drag=false);wrap.addEventListener('pointercancel',()=>drag=false);
 wrap.addEventListener('wheel',e=>{e.preventDefault();S.zoom=Math.max(1,Math.min(12,S.zoom*(e.deltaY<0?1.12:.9)));},{passive:false});
